@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# Data and generated artifacts are intentionally not versioned.
+*.h5
+*.hdf5
+*.pt
+*.pth
+cache/
+checkpoints/
+outputs/
+results/
+logs/

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trajectory-ssdu"
+version = "0.1.0"
+description = "Trajectory-aware measured-k-space partitioning for radial SSDU"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "h5py>=3.10",
+  "numpy>=1.24",
+  "scipy>=1.11",
+  "torch>=2.1",
+  "torchkbnufft==1.5.1",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

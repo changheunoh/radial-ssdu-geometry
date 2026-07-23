@@ -1,0 +1,131 @@
+{
+  "protocol_version": "1.0-public-core",
+  "study": "Acceleration-dependent effects of data-partition geometry in self-supervised golden-angle radial breast MRI",
+  "data": {
+    "dataset": "fastMRI Breast raw radial k-space",
+    "eligible_subjects": 297,
+    "excluded_subjects": [70, 237, 272],
+    "segments": [1, 2],
+    "physical_slice_indices": [48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144],
+    "evaluated_cache_slice_positions": [0, 2, 4, 6, 8, 10, 12],
+    "readout_crop": 320,
+    "base_resolution": 160,
+    "acquired_coils": 16,
+    "virtual_coils": 8,
+    "spokes_per_acquisition": 288
+  },
+  "subject_split": {
+    "file": "splits/subject_split.json",
+    "counts": {
+      "train": 213,
+      "validation": 24,
+      "test": 60
+    },
+    "assignment_sha256": "cd4b71c57bdf7721c5a3ac3abfcec0faa0379c15464ee4d4614dd633f7af97ae",
+    "unit": "subject",
+    "pilot_subjects_forced_to_train": [1, 2, 3, 4, 5, 6]
+  },
+  "partition": {
+    "methods": [
+      "random",
+      "angular_stratified",
+      "golden_interleaved",
+      "temporal_angular_balanced"
+    ],
+    "loss_fraction": 0.2,
+    "unit": "spokes within each contiguous acquisition window",
+    "exact_per_frame_quota": true,
+    "spokes_per_frame": [24, 36, 72],
+    "single_mask_seed": "SHA256(model seed, subject, segment, physical slice, frame start)"
+  },
+  "calibration": {
+    "coil_compression": "one fixed eight-coil basis per source HDF5 before partitioning",
+    "sensitivity_maps": "RSS-normalized adjoint maps from all 288 spokes within the central 15% readout radius",
+    "shared_across_partition_methods": true
+  },
+  "model": {
+    "type": "frame-wise 2D gradient-data-consistency unrolled network",
+    "cascades": 3,
+    "regularizer": "five-layer 3x3 residual CNN",
+    "regularizer_channels": 32,
+    "complex_representation": "two real channels",
+    "parameters": 86793
+  },
+  "training": {
+    "model_seeds": [0, 1, 2],
+    "models": 12,
+    "updates_per_model": 10000,
+    "batch_size": 1,
+    "optimizer": "Adam",
+    "learning_rate": 0.0005,
+    "gradient_clip_norm": 1.0,
+    "frame_size_sampling": "uniform over 24, 36, and 72 spokes",
+    "loss": "0.5 normalized L1 plus 0.5 normalized L2 on measured Lambda k-space"
+  },
+  "primary_evaluation": {
+    "blind_mask_families": ["random", "temporal_angular_balanced"],
+    "evaluation_seed": 91001,
+    "same_masks_for_every_checkpoint": true,
+    "metrics": [
+      "center_excluded_normalized_mse",
+      "annulus_mean_normalized_mse"
+    ],
+    "secondary_metrics": [
+      "full_normalized_mse",
+      "theta_dc_residual",
+      "between_model_seed_stability"
+    ],
+    "aggregation": "average masks, frames, slices, and segments within subject and model seed; average three model seeds for method inference"
+  },
+  "statistics": {
+    "paired_unit": "subject",
+    "method_comparisons": "three method-versus-random contrasts within each metric and spoke condition",
+    "method_comparison_multiplicity": "Holm correction within each family of three",
+    "acceleration_interaction": "d72 - 0.5 * (d24 + d36), where d is temporal/angular-balanced minus random",
+    "validation_interaction_test": "one-sided Wilcoxon signed-rank, alternative less",
+    "validation_interaction_multiplicity": "Holm correction over the two primary metrics",
+    "wilcoxon_method": "SciPy method=auto; exact or permutation-compatible calculation when eligible, asymptotic calculation otherwise",
+    "confidence_interval": "95% percentile interval from 10000 subject-level bootstrap resamples"
+  },
+  "cross_mask_analysis": {
+    "role": "post hoc methodological analysis",
+    "spokes_per_frame": 72,
+    "training_methods": [
+      "random",
+      "angular_stratified",
+      "golden_interleaved",
+      "temporal_angular_balanced"
+    ],
+    "evaluation_mask_families": [
+      "random",
+      "angular_stratified",
+      "golden_interleaved",
+      "temporal_angular_balanced"
+    ],
+    "matched_mask_interaction": "(method-random) under matched mask minus (method-random) under random mask"
+  },
+  "repeat_examination_sensitivity": {
+    "role": "post hoc sensitivity analysis; primary 60-subject test analysis remains frozen",
+    "excluded_test_subjects": [16, 19, 84, 124, 152, 153, 188, 223, 258],
+    "included_test_subjects": [11, 12, 13, 18, 33, 40, 42, 76, 79, 86, 91, 92, 93, 103, 104, 105, 108, 123, 129, 131, 142, 150, 151, 154, 170, 173, 174, 178, 182, 184, 196, 198, 202, 205, 210, 218, 220, 228, 248, 249, 260, 262, 265, 266, 267, 276, 279, 281, 294, 296, 298],
+    "included_count": 51,
+    "selection_rule": "exclude each test examination whose official repeated-scan group contains an examination assigned to training or validation; the rule does not use reconstruction outcomes"
+  },
+  "validation_zero_target_sensitivity": {
+    "role": "post hoc sensitivity analysis; the frozen 24-subject validation analysis remains reported",
+    "excluded_acquisition_groups": [
+      {
+        "subject": 208,
+        "segment": 2
+      }
+    ],
+    "retained_data": "subject 208 segment 1 and all 24 subject-level statistical units",
+    "reason": "exact-zero measured blind-target energy in most frames of the excluded acquisition group"
+  },
+  "implementation_provenance": {
+    "official_fastmri_breast_demo": "eddysolo/demo_dce_recon@bbb16fe7027273fbf17c4742d4b90dd30a05b8ad",
+    "official_fastmri_breast_sigpy_fork": "ZhengguoTan/sigpy@2e465d34a70be963d65873cb1230ea587cf875e3",
+    "original_ssdu_reference_code": "byaman14/SSDU@060ec76d479156560e62f4d95708f7260925e31d",
+    "differentiable_nufft": "mmuckley/torchkbnufft@8f8736cf71fe61ee18cd840feae0127746f54105"
+  }
+}

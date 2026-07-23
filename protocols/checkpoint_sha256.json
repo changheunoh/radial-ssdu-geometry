@@ -1,0 +1,14 @@
+{
+  "angular_stratified_seed0.pt": "27251ba89e9f26a0ae41e578a932cd56e4d3083f0dafc29d6b45e3567ef52ee0",
+  "angular_stratified_seed1.pt": "59523de0912a1cf83089b888cdc80f436611d3d8fd0b13becf7da3117632a6c8",
+  "angular_stratified_seed2.pt": "4d0627a0a5959f3f84a233dc833f7ae1d233f85b85f8c24c81722af616736633",
+  "golden_interleaved_seed0.pt": "938f25ff41157cbb2a12868f07b98b88abba03cfcfab7dd897e84ec2224ac08f",
+  "golden_interleaved_seed1.pt": "14594ed3d26f6263d3763b6acab9b699e192fcd1931346b229f6f22ce0d3cf4d",
+  "golden_interleaved_seed2.pt": "d3cf48007808a2761e6f63ff26510cc19438342e76fb0dc137d35c54aa7931a9",
+  "random_seed0.pt": "98fb98e634ef37399d37c823529aa90204ac3eca7dcf18947b470dc0eaf9eb63",
+  "random_seed1.pt": "6b74bf7938e198bc0a4cb915bf35017f0e031186a03ec63e45d00f7f521edb03",
+  "random_seed2.pt": "b9f3cbcf724dff680e5cd2d12b3ae018c9ccb07e224bc03ede01ed084d9de4df",
+  "temporal_angular_balanced_seed0.pt": "3f0e2a8e1eb0d4be9eb231e110675ab8058bbeb9fb313465753403e1db6b61f5",
+  "temporal_angular_balanced_seed1.pt": "6e2b624986206d74f1f473ae039de0e57fdf5d813c80f2618c90fb2ec8224757",
+  "temporal_angular_balanced_seed2.pt": "137bc605f214419cb2099f90b46e8b52ebe10c89eec66ef649451a559e74808f"
+}
